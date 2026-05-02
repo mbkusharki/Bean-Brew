@@ -1,0 +1,189 @@
+.menu-section {
+  background: var(--espresso);
+  position: relative;
+}
+
+.menu-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+
+.menu-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.menu-tabs {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  background: rgba(0,0,0,0.2);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 1rem;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  opacity: 0.6;
+}
+
+.tab-btn.active {
+  background: var(--gold);
+  color: var(--dark);
+  opacity: 1;
+  font-weight: 600;
+}
+
+.tab-btn:hover:not(.active) {
+  background: rgba(200, 146, 42, 0.15);
+  opacity: 0.9;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.menu-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(200, 146, 42, 0.1);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(200, 146, 42, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+.menu-card-img {
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--brown), var(--dark));
+  font-size: 4.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-card-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(26, 18, 8, 0.7));
+}
+
+.menu-card-img span {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-card-img span {
+  transform: scale(1.1);
+}
+
+.menu-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--gold);
+  color: var(--dark);
+  font-size: 0.65rem;
+  padding: 4px 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 600;
+  border-radius: 2px;
+  z-index: 3;
+}
+
+.menu-card-body {
+  padding: 1.5rem 1.8rem;
+}
+
+.menu-item-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+}
+
+.menu-item-desc {
+  font-size: 0.85rem;
+  opacity: 0.6;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  min-height: 50px;
+}
+
+.menu-item-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.add-btn {
+  background: transparent;
+  border: 1px solid rgba(200, 146, 42, 0.4);
+  color: var(--gold);
+  padding: 0.5rem 1.2rem;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+}
+
+.add-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+@media (max-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,100 @@
+.process-section {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  background: var(--dark);
+}
+
+.process-header {
+  margin-bottom: 5rem;
+}
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  position: relative;
+}
+
+.steps-line {
+  position: absolute;
+  top: 2.5rem;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  opacity: 0.3;
+  z-index: 0;
+}
+
+.step-card {
+  position: relative;
+  z-index: 1;
+  padding: 1.5rem;
+}
+
+.step-num {
+  width: 5rem;
+  height: 5rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--gold-light);
+  margin: 0 auto 2rem;
+  background: var(--dark);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.step-num::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid rgba(200, 146, 42, 0.3);
+  border-radius: 50%;
+  transition: all 0.4s ease;
+}
+
+.step-card:hover .step-num {
+  background: var(--gold);
+  color: var(--dark);
+  box-shadow: 0 0 30px rgba(200, 146, 42, 0.4);
+}
+
+.step-card:hover .step-num::after {
+  transform: scale(1.1);
+  border-color: var(--gold);
+}
+
+.step-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: var(--cream);
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  opacity: 0.65;
+  line-height: 1.8;
+}
+
+@media (max-width: 1024px) {
+  .steps-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem 2rem;
+  }
+  .steps-line {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+}
