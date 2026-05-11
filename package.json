@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "homepage": "https://<your-username>.github.io/Bean-Brew/",
+  "homepage": "https://mbkusharki.github.io/Bean-Brew/",
   "scripts": {
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
